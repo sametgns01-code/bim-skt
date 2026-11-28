@@ -521,7 +521,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     </div>
 
     <div class="card settings-block" style="text-align:center;color:var(--muted);font-size:12px;padding:10px 12px">
-      BİM SKT Kontrol · <b>Sürüm v7</b> · 28.11.2026
+      BİM SKT Kontrol · <b>Sürüm v10</b> · 28.11.2026
     </div>
 
     <div class="card settings-block danger-zone">
@@ -882,6 +882,7 @@ let audioCtx = null;
 function beep(freq, dur, when) {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e2) {} }
     const t0 = audioCtx.currentTime + (when || 0);
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = 'sine'; o.frequency.value = freq;
@@ -927,9 +928,11 @@ $('#confirmCancelBtn').addEventListener('click', () => { confirmCallback = null;
 
 /* ---------- MODAL YÖNETİMİ ---------- */
 function openModal(sel) {
-  const ov = $(sel); if (!ov) return;
+  const ov = $(sel); if (!ov) { try { updateDiag('MODAL YOK:' + sel); } catch (e) {} return; }
+  $$('.overlay.open').forEach(o => { if (o !== ov) o.classList.remove('open'); });
   ov.classList.add('open');
   document.body.classList.add('modal-open');
+  try { updateDiag('MODAL:' + sel.slice(1) + ' AÇILDI'); } catch (e) {}
 }
 function closeModal(ov) {
   if (typeof ov === 'string') ov = $(ov);
@@ -983,11 +986,16 @@ function updateDiag(extra) {
   const d = document.getElementById('diagLine');
   if (!d) return;
   diagFrames++;
+  let openOv = 'yok', cd = 'hayır';
+  try { openOv = (Array.from(document.querySelectorAll('.overlay.open')).map(o => o.id).join(',')) || 'yok'; } catch (e) {}
+  try { if (typeof scanCooldownUntil !== 'undefined') cd = Date.now() < scanCooldownUntil ? 'EVET' : 'hayır'; } catch (e) {}
   const parts = [
     'jsQR:' + (window.jsQR ? 'var' : 'YOK'),
     'BD:' + ('BarcodeDetector' in window ? 'var' : 'YOK'),
     'mod:' + (detectorReady ? 'BarcodeDetector' : 'jsQR'),
-    'kare:' + diagFrames
+    'kare:' + diagFrames,
+    'overlay:' + openOv,
+    'cooldown:' + cd
   ];
   if (extra) parts.push(extra);
   d.textContent = parts.join(' · ');
@@ -1145,7 +1153,6 @@ async function analyzeFrame() {
 }
 function onScanSuccess(rawText) {
   try { updateDiag('OKUNDU:' + String(rawText).slice(0, 30)); } catch (e) {}
-  if (document.querySelector('.overlay.open')) return; // modal açıkken algılama
   const now = Date.now();
   if (now < scanCooldownUntil) return;
   scanCooldownUntil = now + 1800;
@@ -1789,5 +1796,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ae0934daccc18',t:'MTc5NTg4NDY4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ae0934daccc18',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
