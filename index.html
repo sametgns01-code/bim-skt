@@ -734,8 +734,11 @@ function parseQRText(raw) {
   // Ham GS1: 01 + 14 hane GTIN (ardından başka AI'lar gelebilir)
   m = text.match(/(?:^|[^0-9]|\x1d)01([0-9]{14})/);
   if (m) return m[1].replace(/^0+(?=\d{13})/, '');
-  // Tüm 8–14 hanelik sayı dizilerini tara
-  const runs = text.match(/[0-9]{8,14}/g);
+  // "kod-fiyat" biçimi (ör. BİM: 0101270-79,00): fiyatı at, baştaki ürün kodunu al
+  const dash = text.match(/^([0-9A-Za-z]{4,20})\s*-\s*\d/);
+  if (dash) { const lead = dash[1].match(/[0-9]{4,14}/); if (lead) return lead[0]; }
+  // Sayı dizilerini tara (13 haneli barkodları tercih et, 869 = Türkiye EAN öne alınır)
+  const runs = text.match(/[0-9]{4,14}/g);
   if (runs && runs.length) {
     const score = r => { let s = r.length; if (/^869/.test(r)) s += 100; if (r.length === 13) s += 10; if (r.length === 14 && r.startsWith('0')) s += 6; return s; };
     runs.sort((a, b) => score(b) - score(a));
@@ -866,6 +869,13 @@ function classifyCamError(e) {
   const inIframe = (() => { try { return window.self !== window.top; } catch (err) { return true; } })();
   const inAppBrowser = /(FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger|Twitter|Snapchat|GSA|FBIOS|;\s?wv\))|wv\)/i.test(navigator.userAgent || '');
   const secure = window.isSecureContext !== false;
+  const proto = (location.protocol || '').toLowerCase();
+  if (proto === 'content:') {
+    showCamError('Dosya Yolu Güvenli Değil (content://)',
+      'Dosyalar uygulamasından Chrome’da açılan content:// bağlantıları güvenli sayılmaz — tarayıcı kamera sorusunu hiç çıkarmadan engeller.',
+      ['Kalıcı çözüm: sayfa ücretsiz HTTPS site olarak yayınlansın (GitHub Pages ile ~15 dk) — sohbette bunu isteyin.', 'Alternatif 1: iPhone’da dosyayı Safari’de açın.', 'Alternatif 2: Barkodu elle yazın veya USB barkod okuyucu kullanın.']);
+    return;
+  }
   if (!secure) {
     showCamError('Güvenli Bağlantı Gerekli',
       'Kamera yalnızca güvenli (HTTPS) bağlantılarda ya da doğrudan açılan yerel dosyalarda çalışır.',
@@ -1480,5 +1490,6 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61875704aa2b5df',t:'MTc5NTg1OTMyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61875704aa2b5df',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
