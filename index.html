@@ -519,6 +519,10 @@ input,select,textarea{font-family:inherit;font-size:16px}
       </div>
     </div>
 
+    <div class="card settings-block" style="text-align:center;color:var(--muted);font-size:12px;padding:10px 12px">
+      BİM SKT Kontrol · <b>Sürüm v6</b> · 28.11.2026
+    </div>
+
     <div class="card settings-block danger-zone">
       <h3>Tehlikeli Bölge</h3>
             <button class="btn btn-danger" id="wipeBtn"><svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Tüm Verileri Sil</button>
@@ -963,7 +967,12 @@ $$('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.datase
 $$('[data-goto-filter]').forEach(b => b.addEventListener('click', () => { setFilter(b.dataset.gotoFilter); switchTab('list'); }));
 $('#alertGoList').addEventListener('click', () => { setFilter('expired'); switchTab('list'); });
 
-function focusCodeInput() { setTimeout(() => { const i = $('#codeInput'); if (i && !camStream) i.focus({ preventScroll: true }); }, 60); }
+function focusCodeInput() {
+  // Dokunmatik cihazda (telefon/tablet) otomatik focus = ekranda klavye açılır → yapma.
+  // Masaüstünde (USB barkod okuyucu) odak zararsız ve gerekli → ver.
+  try { if ((navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window) return; } catch (e) {}
+  setTimeout(() => { const i = $('#codeInput'); if (i && !camStream) i.focus({ preventScroll: true }); }, 60);
+}
 
 /* ════════════════════════════════════════
    KAMERA & QR OKUMA
@@ -1136,8 +1145,7 @@ function onScanSuccess(rawText) {
   autoReopenCamera = true; // ekledikten / kapatınca kamera otomatik geri açılacak
   try {
     const last = $('#lastScan');
-    last.textContent = 'Okutulan kod: ' + code;
-    last.classList.add('show');
+    if (last) { last.textContent = 'Okutulan kod: ' + code; last.classList.add('show'); }
     // ÖNCE popup'ı aç, SONRA kamerayı kapat: popup garanti görünsün
     handleCode(code);
   } catch (e) {
@@ -1251,7 +1259,7 @@ function openAddModal(code) {
   $('#addSktRows').innerHTML = '';
   appendAddSktRow(false); // her zaman bir boş satırla başla
   openModal('#addModal');
-  setTimeout(() => $('#addName').focus(), 120);
+  setTimeout(() => { try { if ((navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window) return; $('#addName').focus({ preventScroll: true }); } catch (e) {} }, 120);
 }
 $('#addSktAddRowBtn').addEventListener('click', () => appendAddSktRow(true));
 $('#addSubmitBtn').addEventListener('click', submitAddProduct);
@@ -1764,5 +1772,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61abf09ae45ae11',t:'MTc5NTg4MzMxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61abf09ae45ae11',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ac7a4cb26bc7a',t:'MTc5NTg4MzY2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ac7a4cb26bc7a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
