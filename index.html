@@ -401,6 +401,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
           </button>
         </div>
                 <div class="last-scan" id="lastScan"></div>
+                <div id="diagLine" style="font-size:11px;color:#8a93a3;padding:2px 4px 0;min-height:15px;font-family:ui-monospace,monospace"></div>
       </div>
     </div>
 
@@ -977,6 +978,20 @@ function focusCodeInput() {
 /* ════════════════════════════════════════
    KAMERA & QR OKUMA
    ════════════════════════════════════════ */
+let diagFrames = 0;
+function updateDiag(extra) {
+  const d = document.getElementById('diagLine');
+  if (!d) return;
+  diagFrames++;
+  const parts = [
+    'jsQR:' + (window.jsQR ? 'var' : 'YOK'),
+    'BD:' + ('BarcodeDetector' in window ? 'var' : 'YOK'),
+    'mod:' + (detectorReady ? 'BarcodeDetector' : 'jsQR'),
+    'kare:' + diagFrames
+  ];
+  if (extra) parts.push(extra);
+  d.textContent = parts.join(' · ');
+}
 const video = $('#video');
 const camWrap = $('#camWrap');
 const scanToggleBtn = $('#scanToggleBtn');
@@ -1111,6 +1126,7 @@ function analyzeLoop() {
 async function analyzeFrame() {
   if (document.querySelector('.overlay.open')) return; // modal açıkken analiz yapma
   if (!video.videoWidth) return;
+  updateDiag();
   try {
     if (detectorReady && detector) {
       const codes = await detector.detect(video);
@@ -1128,6 +1144,7 @@ async function analyzeFrame() {
   } catch (e) { /* kare okunamadı, devam et */ }
 }
 function onScanSuccess(rawText) {
+  try { updateDiag('OKUNDU:' + String(rawText).slice(0, 30)); } catch (e) {}
   if (document.querySelector('.overlay.open')) return; // modal açıkken algılama
   const now = Date.now();
   if (now < scanCooldownUntil) return;
@@ -1772,5 +1789,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ad564dcff816f',t:'MTc5NTg4NDIyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ad564dcff816f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ae0934daccc18',t:'MTc5NTg4NDY4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ae0934daccc18',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
