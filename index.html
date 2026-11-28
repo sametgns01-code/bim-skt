@@ -510,6 +510,8 @@ input,select,textarea{font-family:inherit;font-size:16px}
       </div>
       <div class="kv"><span>Durum</span><span style="display:flex;align-items:center;gap:6px"><span class="sync-dot off" id="syncDot"></span><span id="syncStatus">Kapalı</span></span></div>
       <div class="kv"><span>Son eşitleme</span><span id="syncLast">—</span></div>
+      <button class="btn btn-ghost small" id="purgeSyncBtn" style="width:100%;margin-top:10px"><svg class="icon sm" viewBox="0 0 24 24"><polygon points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Silinen Kayıtları Buluttan da Kaldır</button>
+      <p class="hint" style="margin-top:6px;text-align:left">“Silindi” işaretli eski kayıtları veritabanından fiziksel olarak kaldırır. <b>Tüm cihazlar en az bir kez eşitlendikten sonra</b> çalıştırın; aksi hâlde silinenler geri gelebilir.</p>
       <details class="sync-help">
         <summary>Nasıl kurulur? (5 dk, ücretsiz, kart gerekmez)</summary>
         <ol>
@@ -699,7 +701,7 @@ window.jsQR = (function(){ var module={exports:{}}; var exports=module.exports;
 const LS_KEY = 'bimSkt.v1';
 const FB_KEY = 'bimSkt.fb.v1';      // Firebase ayarları (bu cihaza özgü)
 const SYNC_PATH = '/bim-skt.json';  // RTDB içindeki yol
-const defaultDB = () => ({ version: 1, storeName: 'BİM Mağaza', updatedAt: Date.now(), products: [] });
+const defaultDB = () => ({ version: 1, storeName: 'BİM Mağaza', updatedAt: Date.now(), gc: 0, products: [] });
 let db = defaultDB();
 try {
   const raw = localStorage.getItem(LS_KEY);
@@ -712,6 +714,7 @@ try {
 } catch (e) { console.warn('DB okunamadı, sıfırdan başlanıyor', e); }
 function migrateDB() {
   if (!Array.isArray(db.products)) db.products = [];
+  if (typeof db.gc !== 'number') db.gc = 0;
   for (const p of db.products) {
     if (!p.id) p.id = uid();
     if (!p.createdAt) p.createdAt = Date.now();
@@ -747,12 +750,20 @@ function saveFbState() { try { localStorage.setItem(FB_KEY, JSON.stringify(fbSta
 const fbConfigured = () => fbState.enabled && /^https:\/\/.+(firebasedatabase\.app|firebaseio\.com)/.test(fbState.url);
 let syncTimer = null, pushTimer = null, syncBusy = false;
 function schedulePush() { if (!fbConfigured()) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(true), 1200); }
+function pruneGC(doc) {
+  const gc = doc.gc || 0;
+  if (!gc) { if (!Array.isArray(doc.products)) doc.products = []; return doc; }
+  for (const p of doc.products) p.skts = (p.skts || []).filter(s => !(s.deleted && (s.updatedAt || 0) < gc));
+  doc.products = doc.products.filter(p => !(p.deleted && (p.updatedAt || 0) < gc));
+  return doc;
+}
 function mergeDB(l, r) {
   if (!l && !r) return defaultDB();
-  if (!r) { l.products = l.products || []; return l; }
-  if (!l) { r.products = r.products || []; return r; }
+  if (!r) { l.products = l.products || []; return pruneGC(l); }
+  if (!l) { r.products = r.products || []; return pruneGC(r); }
   const lT = l.updatedAt || 0, rT = r.updatedAt || 0;
   const out = { version: 1 };
+  out.gc = Math.max(l.gc || 0, r.gc || 0);
   out.storeName = rT >= lT ? (r.storeName || 'BİM Mağaza') : (l.storeName || 'BİM Mağaza');
   const map = new Map();
   for (const p of (l.products || [])) if (p && p.id) map.set(p.id, p);
@@ -773,7 +784,10 @@ function mergeDB(l, r) {
     merged.skts = Array.from(emap.values());
     map.set(rp.id, merged);
   }
-  out.products = Array.from(map.values());
+  let prods = Array.from(map.values());
+  for (const p of prods) p.skts = (p.skts || []).filter(skt => !(skt.deleted && (skt.updatedAt || 0) < out.gc));
+  prods = prods.filter(p => !(p.deleted && (p.updatedAt || 0) < out.gc));
+  out.products = prods;
   out.updatedAt = Math.max(lT, rT) || Date.now();
   return out;
 }
@@ -1702,6 +1716,25 @@ $('#fbDownloadBtn').addEventListener('click', async () => {
     });
   } catch (e) { showToast('İndirme hatası: ' + ((e && e.message) || e), 'err'); }
 });
+$('#purgeSyncBtn').addEventListener('click', () => {
+  const tombstones = db.products.filter(p => p.deleted).length
+    + db.products.reduce((acc, p) => acc + (p.skts || []).filter(s => s.deleted).length, 0);
+  if (tombstones === 0) { showToast('Kaldırılacak silinmiş kayıt yok', 'ok'); return; }
+  askConfirm('Silinen Kayıtları Buluttan Kaldır',
+    '“Silindi” işaretli ' + tombstones + ' kayıt veritabanından tamamen kaldırılacak. Diğer cihazların eşitlenmiş olması gerekir. Devam edilsin mi?',
+    'Kaldır',
+    () => {
+      const t = Date.now();
+      db.gc = t;
+      db.products = db.products.filter(p => !(p.deleted && (p.updatedAt || 0) < t));
+      for (const p of db.products) p.skts = (p.skts || []).filter(s => !(s.deleted && (s.updatedAt || 0) < t));
+      db.updatedAt = t;
+      saveDB();
+      renderAll();
+      showToast('Silinen kayıtlar buluttan da kaldırıldı', 'ok');
+    });
+});
+
 setInterval(() => { if (fbConfigured()) syncNow(true); }, 45000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && fbConfigured()) syncNow(true); });
 
@@ -1725,5 +1758,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6189c1fce40e34c',t:'MTc5NTg2MDkxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6189c1fce40e34c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
