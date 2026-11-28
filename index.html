@@ -521,7 +521,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     </div>
 
     <div class="card settings-block" style="text-align:center;color:var(--muted);font-size:12px;padding:10px 12px">
-      BİM SKT Kontrol · <b>Sürüm v10</b> · 28.11.2026
+      BİM SKT Kontrol · <b>Sürüm v11</b> · 28.11.2026
     </div>
 
     <div class="card settings-block danger-zone">
@@ -1155,7 +1155,7 @@ function onScanSuccess(rawText) {
   try { updateDiag('OKUNDU:' + String(rawText).slice(0, 30)); } catch (e) {}
   const now = Date.now();
   if (now < scanCooldownUntil) return;
-  scanCooldownUntil = now + 1800;
+  scanCooldownUntil = now + 600;
   let code;
   try {
     code = parseQRText(rawText);
