@@ -521,7 +521,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     </div>
 
     <div class="card settings-block" style="text-align:center;color:var(--muted);font-size:12px;padding:10px 12px">
-      BİM SKT Kontrol · <b>Sürüm v12</b> · 28.11.2026
+      BİM SKT Kontrol · <b>Sürüm v13</b> · 28.11.2026
     </div>
 
     <div class="card settings-block danger-zone">
@@ -927,6 +927,7 @@ $('#confirmOkBtn').addEventListener('click', () => { closeModal($('#confirmModal
 $('#confirmCancelBtn').addEventListener('click', () => { confirmCallback = null; closeModal($('#confirmModal')); });
 
 /* ---------- MODAL YÖNETİMİ ---------- */
+let autoReopenCamera = false; // QR'dan gelindiyse modal kapanınca kamerayı otomatik geri aç
 function openModal(sel) {
   const ov = $(sel); if (!ov) { try { updateDiag('MODAL YOK:' + sel); } catch (e) {} return; }
   $$('.overlay.open').forEach(o => { if (o !== ov) o.classList.remove('open'); });
@@ -958,6 +959,10 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const open = $$('.overlay.open'); if (open.length) closeModal(open[open.length - 1]); }
 });
+
+/* ---------- GLOBAL HATA NÖBETÇİSİ ---------- */
+window.addEventListener('error', e => { try { showToast('HATA: ' + ((e && e.message) || e), 'err'); } catch (_) {} });
+window.addEventListener('unhandledrejection', e => { try { const r = e && e.reason; showToast('HATA: ' + ((r && (r.message || r)) || 'Bilinmeyen'), 'err'); } catch (_) {} });
 
 /* ---------- SEKMELER ---------- */
 function switchTab(name) {
@@ -1801,5 +1806,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61b01611a8189de',t:'MTc5NTg4NjAyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61b01611a8189de',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61b10819d05e327',t:'MTc5NTg4NjY0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61b10819d05e327',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
