@@ -262,13 +262,13 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .tab-badge.show{display:flex}
 
 /* ===== MODALLAR ===== */
-.overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(13,17,23,.55);display:none;align-items:flex-end;justify-content:center;opacity:1}
-@media(min-width:640px){.overlay{align-items:center;padding:20px}}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(13,17,23,.6);display:none;align-items:center;justify-content:center;opacity:1;padding:14px}
+@media(min-width:640px){.overlay{padding:20px}}
 .overlay.open{display:flex !important;opacity:1 !important;pointer-events:auto !important}
-.sheet{background:#fff;width:100%;max-width:520px;max-height:93vh;overflow-y:auto;border-radius:22px 22px 0 0;transform:translateY(46px);transition:transform .28s cubic-bezier(.2,.9,.3,1.05);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
-@media(min-width:640px){.sheet{border-radius:20px;transform:translateY(16px) scale(.96)}}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;border-radius:20px;transform:translateY(16px) scale(.97);transition:transform .25s ease;box-shadow:0 10px 45px rgba(0,0,0,.4)}
+
 .overlay.open .sheet{transform:none}
-.sheet-head{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 12px;border-bottom:1px solid var(--line);border-radius:22px 22px 0 0}
+.sheet-head{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 12px;border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
 .sheet-head h2{font-size:17px;display:flex;align-items:center;gap:9px}
 .sheet-head .sub{font-size:11px;color:var(--muted);margin-top:2px}
 .sheet-body{padding:16px 18px}
@@ -520,7 +520,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     </div>
 
     <div class="card settings-block" style="text-align:center;color:var(--muted);font-size:12px;padding:10px 12px">
-      BİM SKT Kontrol · <b>Sürüm v6</b> · 28.11.2026
+      BİM SKT Kontrol · <b>Sürüm v7</b> · 28.11.2026
     </div>
 
     <div class="card settings-block danger-zone">
@@ -1772,5 +1772,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ac7a4cb26bc7a',t:'MTc5NTg4MzY2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ac7a4cb26bc7a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ad564dcff816f',t:'MTc5NTg4NDIyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ad564dcff816f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
