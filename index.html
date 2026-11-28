@@ -273,12 +273,12 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .code-pill .val{font-size:17px;font-weight:800;letter-spacing:1.5px}
 .code-pill input{border:none;background:transparent;outline:none;font-size:17px;font-weight:800;letter-spacing:1.5px;width:100%}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.skt-edit-row{display:grid;grid-template-columns:1fr 74px 1fr 38px;gap:7px;align-items:center;margin-bottom:8px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:8px}
+.skt-edit-row{display:grid;grid-template-columns:1fr 74px 38px;gap:7px;align-items:center;margin-bottom:8px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:8px}
 .skt-edit-row input{height:44px;border:1.5px solid var(--line);border-radius:9px;padding:0 8px;font-size:14px;background:#fff;min-width:0}
 .skt-edit-row input[type=date]{font-size:13px}
 .row-del{width:38px;height:44px;border-radius:9px;background:#fdeeec;color:var(--rede);display:flex;align-items:center;justify-content:center}
 .row-del:hover{background:#fbdedd}
-.skt-col-labels{display:grid;grid-template-columns:1fr 74px 1fr 38px;gap:7px;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;padding:0 8px;margin-bottom:4px}
+.skt-col-labels{display:grid;grid-template-columns:1fr 74px 38px;gap:7px;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;padding:0 8px;margin-bottom:4px}
 .add-skt-btn{width:100%;border:2px dashed #c9d2de;color:var(--red);border-radius:12px;padding:11px;font-weight:800;font-size:13px;background:#fff8f8;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
 .add-skt-btn:hover{background:#fff0f0;border-color:var(--red)}
 .skt-row-dup{border-color:var(--rede) !important;background:#fff2f2 !important}
@@ -324,7 +324,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
   .header-date{display:none}
   .two-col{grid-template-columns:1fr}
   .dash-grid{grid-template-columns:repeat(3,1fr)}
-  .skt-edit-row{grid-template-columns:1fr 60px 1fr 36px}
+  .skt-edit-row{grid-template-columns:1fr 60px 36px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
@@ -337,7 +337,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     <div class="logo-badge"><b>BİM</b></div>
     <div class="header-txt">
       <div class="t1">SKT KONTROL</div>
-      <div class="t2" id="storeNameLabel">BİM Mağaza</div>
+      <div class="t2" id="storeNameLabel">Erenbülbül</div>
     </div>
     <div class="header-date"><b id="hdrDay">—</b><span id="hdrDate">—</span></div>
   </div>
@@ -368,7 +368,6 @@ input,select,textarea{font-family:inherit;font-size:16px}
           <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01M7.5 8.5h.01M12 8.5h.01M16.5 8.5h.01M7.5 15.5h.01M12 15.5h.01M16.5 15.5h.01"/></svg>
           <p>Etiketteki QR kodu kameraya gösterin</p>
         </div>
-        <div class="cam-hint" id="camHint">QR kodu çerçeveye hizalayın</div>
         <div class="cam-error" id="camError" role="alert">
           <h4><svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span id="camErrorTitle">Kamera Açılamadı</span></h4>
           <p id="camErrorMsg">—</p>
@@ -387,7 +386,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
           </button>
         </div>
 
-        <div class="divider"><span>veya kodu elle / okuyucu ile girin</span></div>
+        <div class="divider"><span>veya elle yazın</span></div>
 
         <div class="manual-row">
           <input id="codeInput" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Barkod / ürün kodu" aria-label="Barkod veya ürün kodu">
@@ -396,8 +395,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
             Okut
           </button>
         </div>
-        <p class="hint">USB barkod okuyucu takılıysa imleci kutuya getirip okutun — kod otomatik algılanır. Fiyat bilgisi yok sayılır, yalnızca kod alınır.</p>
-        <div class="last-scan" id="lastScan"></div>
+                <div class="last-scan" id="lastScan"></div>
       </div>
     </div>
 
@@ -405,16 +403,6 @@ input,select,textarea{font-family:inherit;font-size:16px}
       <button class="qstat red" data-goto-filter="expired"><div class="n" id="qsExpired">0</div><div class="l">Geçmiş</div></button>
       <button class="qstat orange" data-goto-filter="d7"><div class="n" id="qsD7">0</div><div class="l">≤ 7 Gün</div></button>
       <button class="qstat amber" data-goto-filter="d30"><div class="n" id="qsD30">0</div><div class="l">≤ 30 Gün</div></button>
-    </div>
-
-    <div class="card how">
-      <h3>Nasıl Çalışır</h3>
-      <ol>
-        <li>Etiketin QR kodunu kamerayla okutun ya da kodu kutuya yazıp <b>Okut</b>'a basın.</li>
-        <li>Ürün kayıtlı değilse açılan pencerede <b>ürün ismi</b> ve <b>SKT tarihini</b> girip <b>Ekle</b>'ye basın.</li>
-        <li>Ürün zaten listede varsa uyarı çıkar: <b>Düzenle</b> ile SKT'sini güncelleyin, <b>Kapat</b> ile yeni ürüne geçin.</li>
-        <li>Her ürüne <b>birden fazla SKT</b> ekleyebilirsiniz — liste ekranında ürünü açıp düzenleyin.</li>
-      </ol>
     </div>
   </section>
 
@@ -447,8 +435,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     <div class="card empty" id="emptyState" style="display:none">
       <div class="art"><svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#c3cbd7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
       <h3 id="emptyTitle">Henüz ürün eklenmedi</h3>
-      <p id="emptyText">QR kod okutarak ya da kodu yazarak ilk ürünü ekleyin. Katalog boş başlar, ekledikçe öğrenir.</p>
-    </div>
+          </div>
   </section>
 
   <!-- ═══════════ SEKME 3 · ÖZET ═══════════ -->
@@ -477,28 +464,21 @@ input,select,textarea{font-family:inherit;font-size:16px}
       <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
       SKT Kontrol Listesini Yazdır / PDF Kaydet
     </button>
-    <p class="hint" style="margin-top:8px">Yazdırma penceresinde “PDF olarak kaydet”i seçerek dosyalayabilir ya da kâğıda dökebilirsiniz.</p>
-  </section>
+      </section>
 
   <!-- ═══════════ SEKME 4 · AYARLAR ═══════════ -->
   <section class="screen" id="screen-settings" role="tabpanel">
     <div class="card settings-block">
       <h3>Mağaza Bilgileri</h3>
-      <div class="field">
-        <label for="storeNameInput">Mağaza Adı</label>
-        <input id="storeNameInput" type="text" placeholder="Örn: BİM Kahramanmaraş – Dulkadiroğlu" maxlength="80">
-        <div class="sub">Üst barda ve yazdırılan raporda görünür.</div>
-      </div>
+      <div class="kv"><span>Mağaza Adı</span><span>Erenbülbül</span></div>
       <div class="kv"><span>Toplam ürün</span><span id="setTotalProducts">0</span></div>
       <div class="kv"><span>Toplam SKT kaydı</span><span id="setTotalSkt">0</span></div>
       <div class="kv"><span>Son güncelleme</span><span id="setLastUpdate">—</span></div>
-      <div class="kv"><span>Depolama</span><span>Yalnızca bu cihaz (çevrimdışı)</span></div>
-    </div>
+          </div>
 
     <div class="card settings-block">
       <h3>Bulut Senkronu <span style="text-transform:none;color:var(--red);font-weight:800">(tavsiye edilir)</span></h3>
-      <p class="about" style="margin-bottom:10px">Firebase Realtime Database adresini yapıştırın: <b>liste tüm telefonlarda aynı görünür</b>. İnternet varken otomatik eşitlenir; mağazada bağlantı yoksa yerel çalışır, bağlandığında senkron olur.</p>
-      <div class="field" style="margin-bottom:8px">
+            <div class="field" style="margin-bottom:8px">
         <label for="fbUrl">Firebase Realtime Database Adresi</label>
         <input id="fbUrl" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://bim-skt-xxxx-default-rtdb.europe-west1.firebasedatabase.app">
       </div>
@@ -511,8 +491,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
       <div class="kv"><span>Durum</span><span style="display:flex;align-items:center;gap:6px"><span class="sync-dot off" id="syncDot"></span><span id="syncStatus">Kapalı</span></span></div>
       <div class="kv"><span>Son eşitleme</span><span id="syncLast">—</span></div>
       <button class="btn btn-ghost small" id="purgeSyncBtn" style="width:100%;margin-top:10px"><svg class="icon sm" viewBox="0 0 24 24"><polygon points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Silinen Kayıtları Buluttan da Kaldır</button>
-      <p class="hint" style="margin-top:6px;text-align:left">“Silindi” işaretli eski kayıtları veritabanından fiziksel olarak kaldırır. <b>Tüm cihazlar en az bir kez eşitlendikten sonra</b> çalıştırın; aksi hâlde silinenler geri gelebilir.</p>
-      <details class="sync-help">
+            <details class="sync-help">
         <summary>Nasıl kurulur? (5 dk, ücretsiz, kart gerekmez)</summary>
         <ol>
           <li><b>console.firebase.google.com</b> adresine gidin, Google hesabınızla giriş yapın.</li>
@@ -528,8 +507,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 
     <div class="card settings-block">
       <h3>Yedekleme</h3>
-      <p class="about" style="margin-bottom:10px">Veriler yalnızca bu cihazda saklanır. Telefon değişince ya da tarayıcı verisi silinince liste kaybolmasın diye düzenli yedek alın.</p>
-      <div class="settings-row">
+            <div class="settings-row">
         <button class="btn btn-ghost" id="exportBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Yedek İndir (JSON)</button>
         <button class="btn btn-ghost" id="importBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Yedeği Geri Yükle</button>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -538,16 +516,9 @@ input,select,textarea{font-family:inherit;font-size:16px}
 
     <div class="card settings-block danger-zone">
       <h3>Tehlikeli Bölge</h3>
-      <p class="about" style="margin-bottom:10px">Tüm ürünler ve SKT kayıtları bu cihazdan <b>kalıcı olarak</b> silinir.</p>
-      <button class="btn btn-danger" id="wipeBtn"><svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Tüm Verileri Sil</button>
+            <button class="btn btn-danger" id="wipeBtn"><svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Tüm Verileri Sil</button>
     </div>
 
-    <div class="card settings-block about">
-      <h3>Hakkında</h3>
-      <p><b>BİM SKT Kontrol v1.0</b> — Etiketteki QR koddan ürünü tanır, son kullanma tarihlerini ürün bazında, çoklu kayıt olarak takip eder.</p>
-      <p style="margin-top:8px">Karşılaşılan durumlar: <b>Süresi geçen</b> (kırmızı), <b>bugün doluyor</b>, <b>≤7 gün</b> (turuncu), <b>≤30 gün</b> (sarı), <b>uygun</b> (yeşil). Fiyat bilgisi okunursa yok sayılır; yalnızca ürün kodu kullanılır.</p>
-      <p style="margin-top:8px">Bu uygulama tamamen <b>çevrimdışı</b> çalışır; hiçbir veri internete, BİM’e veya üçüncü taraflara gönderilmez. Kamera yalnızca QR okuma anında görüntü işler, kayıt tutmaz.</p>
-    </div>
   </section>
 </main>
 
@@ -580,8 +551,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     <div class="sheet-head">
       <div>
         <h2 id="addModalTitle"><svg class="icon" viewBox="0 0 24 24" style="color:var(--green)"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Yeni Ürün Ekle</h2>
-        <div class="sub">İsmi girin, bir veya birden fazla SKT ekleyin</div>
-      </div>
+              </div>
       <button class="icon-btn" data-close-modal aria-label="Kapat"><svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="sheet-body">
@@ -597,7 +567,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
         <input id="addName" type="text" placeholder="Örn: Tam Yağlı Süt 1L" maxlength="90" autocomplete="off">
       </div>
       <label style="display:block;font-size:11.5px;font-weight:800;color:#3a4350;letter-spacing:.3px;margin-bottom:5px;text-transform:uppercase">SKT Kayıtları *</label>
-      <div class="skt-col-labels"><span>Tarih</span><span>Adet</span><span>Not</span><span></span></div>
+      <div class="skt-col-labels"><span>Tarih</span><span>Adet</span><span></span></div>
       <div id="addSktRows"></div>
       <button class="add-skt-btn" id="addSktAddRowBtn" type="button"><svg class="icon sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Bir SKT Daha Ekle</button>
     </div>
@@ -616,7 +586,6 @@ input,select,textarea{font-family:inherit;font-size:16px}
         <svg class="icon lg" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </div>
       <div class="warn-title" id="dupTitle">Bu Ürün Listede Var!</div>
-      <div class="warn-sub">Okutulan kod daha önce kaydedilmiş. Ne yapmak istersiniz?</div>
       <div class="dup-product">
         <div class="nm" id="dupName">—</div>
         <div class="cd mono" id="dupCode">—</div>
@@ -637,8 +606,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     <div class="sheet-head">
       <div>
         <h2 id="editModalTitle"><svg class="icon" viewBox="0 0 24 24" style="color:var(--orange)"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Ürünü Düzenle</h2>
-        <div class="sub">Her satır bir SKT kaydıdır — birden fazla ekleyebilirsiniz</div>
-      </div>
+              </div>
       <button class="icon-btn" data-close-modal aria-label="Kapat"><svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="sheet-body">
@@ -654,7 +622,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
         <input id="editName" type="text" maxlength="90" autocomplete="off">
       </div>
       <label style="display:block;font-size:11.5px;font-weight:800;color:#3a4350;letter-spacing:.3px;margin-bottom:5px;text-transform:uppercase">SKT Kayıtları</label>
-      <div class="skt-col-labels"><span>Tarih</span><span>Adet</span><span>Not</span><span></span></div>
+      <div class="skt-col-labels"><span>Tarih</span><span>Adet</span><span></span></div>
       <div id="sktRows"></div>
       <button class="add-skt-btn" id="editAddSktBtn"><svg class="icon sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Yeni SKT Ekle</button>
     </div>
@@ -701,7 +669,8 @@ window.jsQR = (function(){ var module={exports:{}}; var exports=module.exports;
 const LS_KEY = 'bimSkt.v1';
 const FB_KEY = 'bimSkt.fb.v1';      // Firebase ayarları (bu cihaza özgü)
 const SYNC_PATH = '/bim-skt.json';  // RTDB içindeki yol
-const defaultDB = () => ({ version: 1, storeName: 'BİM Mağaza', updatedAt: Date.now(), gc: 0, products: [] });
+const STORE_NAME = 'Erenbülbül';
+const defaultDB = () => ({ version: 1, storeName: STORE_NAME, updatedAt: Date.now(), gc: 0, products: [] });
 let db = defaultDB();
 try {
   const raw = localStorage.getItem(LS_KEY);
@@ -711,6 +680,7 @@ try {
       db = Object.assign(defaultDB(), parsed);
     }
   }
+  db.storeName = STORE_NAME;
 } catch (e) { console.warn('DB okunamadı, sıfırdan başlanıyor', e); }
 function migrateDB() {
   if (!Array.isArray(db.products)) db.products = [];
@@ -764,7 +734,7 @@ function mergeDB(l, r) {
   const lT = l.updatedAt || 0, rT = r.updatedAt || 0;
   const out = { version: 1 };
   out.gc = Math.max(l.gc || 0, r.gc || 0);
-  out.storeName = rT >= lT ? (r.storeName || 'BİM Mağaza') : (l.storeName || 'BİM Mağaza');
+  out.storeName = STORE_NAME;
   const map = new Map();
   for (const p of (l.products || [])) if (p && p.id) map.set(p.id, p);
   for (const rp of (r.products || [])) {
@@ -1143,7 +1113,7 @@ function onScanSuccess(rawText) {
   const code = parseQRText(rawText);
   if (!code) { showToast('Kod çözülemedi', 'err'); beepErr(); return; }
   beepOk(); vibrate([60, 40, 60]);
-  // Kamera açık kalır — modal kapanınca taramaya devam eder (seri okutma)
+  stopCamera(); // pil: her okutmada kamerayı kapat
   const last = $('#lastScan');
   last.textContent = 'Okutulan kod: ' + code;
   last.classList.add('show');
@@ -1188,14 +1158,34 @@ function handleCode(code) {
   else { openAddModal(code); }
 }
 
+/* Tarih: takvim yerine elle GG.AA.YYYY yazma (otomatik nokta) */
+function maskDateInput(input) {
+  input.addEventListener('input', () => {
+    const d = input.value.replace(/\D/g, '').slice(0, 8);
+    let out = d.slice(0, 2);
+    if (d.length >= 2) out += '.' + d.slice(2, 4);
+    if (d.length >= 4) out += '.' + d.slice(4, 8);
+    input.value = out;
+  });
+}
+function dateFromMasked(v) {
+  const m = String(v || '').trim().match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (!m) return null;
+  const d = +m[1], mo = +m[2], y = +m[3];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return y + '-' + pad2(mo) + '-' + pad2(d);
+}
+const maskedFromISO = iso => (iso && iso.length === 10 ? iso.slice(8,10) + '.' + iso.slice(5,7) + '.' + iso.slice(0,4) : (iso || ''));
+
 /* --- Yeni ürün modalı --- */
 function appendAddSktRow(focus) {
   const row = document.createElement('div');
   row.className = 'skt-edit-row';
   row.innerHTML =
-    '<input type="date" class="skt-date" value="" aria-label="SKT tarihi">' +
+    '<input type="text" class="skt-date mono" inputmode="numeric" maxlength="10" placeholder="GG.AA.YYYY" autocomplete="off" aria-label="SKT tarihi">' +
     '<input type="number" class="skt-qty" min="0" inputmode="numeric" placeholder="Ad." aria-label="Adet">' +
-    '<input type="text" class="skt-note" maxlength="60" placeholder="Not" aria-label="Not">' +
     '<button type="button" class="row-del" aria-label="Satırı sil"><svg class="icon sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>';
   row.querySelector('.row-del').addEventListener('click', () => {
     const rows = $$('.skt-edit-row', $('#addSktRows'));
@@ -1203,6 +1193,7 @@ function appendAddSktRow(focus) {
     row.style.opacity = '0'; row.style.transform = 'translateX(24px)';
     setTimeout(() => row.remove(), 160);
   });
+  maskDateInput(row.querySelector('.skt-date'));
   $('#addSktRows').appendChild(row);
   if (focus) setTimeout(() => row.querySelector('.skt-date').focus(), 80);
 }
@@ -1213,16 +1204,16 @@ function readSktRows(container) {
   for (const row of rows) {
     const dateEl = row.querySelector('.skt-date');
     const qtyEl = row.querySelector('.skt-qty');
-    const noteEl = row.querySelector('.skt-note');
-    const date = dateEl.value, qtyRaw = qtyEl.value.trim(), note = noteEl.value.trim();
+    const dateRaw = dateEl.value.trim(), qtyRaw = qtyEl.value.trim();
+    const date = dateFromMasked(dateRaw);
     row.classList.remove('skt-row-dup');
     dateEl.style.borderColor = '';
     // Tamamen boş satırları yok say
-    if (!date && !qtyRaw && !note) { emptyRows++; continue; }
+    if (!dateRaw && !qtyRaw) { emptyRows++; continue; }
     if (!date) { row.classList.add('skt-row-dup'); dateEl.style.borderColor = 'var(--rede)'; hasError = true; continue; }
     if (seen.has(date)) { row.classList.add('skt-row-dup'); hasError = true; continue; }
     seen.add(date);
-    skts.push({ id: uid(), date: date, qty: qtyRaw ? Number(qtyRaw) : null, note: note, addedAt: Date.now(), updatedAt: Date.now() });
+    skts.push({ id: uid(), date: date, qty: qtyRaw ? Number(qtyRaw) : null, addedAt: Date.now(), updatedAt: Date.now() });
   }
   return { skts, hasError, emptyRows };
 }
@@ -1236,7 +1227,7 @@ function openAddModal(code) {
 }
 $('#addSktAddRowBtn').addEventListener('click', () => appendAddSktRow(true));
 $('#addSubmitBtn').addEventListener('click', submitAddProduct);
-$('#addModal').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('.skt-note')) { e.preventDefault(); submitAddProduct(); } });
+$('#addModal').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitAddProduct(); } });
 $('#addName').addEventListener('focus', e => { try { e.target.select(); } catch (err) {} });
 
 function submitAddProduct() {
@@ -1245,8 +1236,8 @@ function submitAddProduct() {
   if (!code) { showToast('Ürün kodu boş olamaz', 'err'); return; }
   if (!name) { showToast('Ürün ismi girin', 'err'); $('#addName').focus(); return; }
   const { skts, hasError } = readSktRows('#addSktRows');
-  if (hasError) { showToast('Tarihi eksik veya aynı tarihe ait mükerrer satırlar var', 'err'); beepErr(); return; }
-  if (skts.length === 0) { showToast('En az bir SKT tarihi girin', 'err'); beepErr(); const d = $('#addSktRows input[type=date]'); if (d) d.focus(); return; }
+  if (hasError) { showToast('Tarih biçimi GG.AA.YYYY olmalı — ör. 28.11.2029', 'err'); beepErr(); return; }
+  if (skts.length === 0) { showToast('En az bir SKT tarihi girin', 'err'); beepErr(); const d = $('#addSktRows .skt-date'); if (d) d.focus(); return; }
   // Aynı kod o anda eklenmiş olabilir → uyar
   const already = findProductByCode(code);
   if (already) { closeModal($('#addModal')); openDupModal(already); return; }
@@ -1290,21 +1281,21 @@ function openEditModal(productId, addNewRow) {
   $('#editCode').textContent = p.code;
   $('#sktRows').innerHTML = '';
   const sorted = liveSkts(p).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-  sorted.forEach(s => appendSktRow(s.date, s.qty, s.note, s.id, s.addedAt));
-  if (addNewRow || sorted.length === 0) appendSktRow('', null, '', null, null, true);
+  sorted.forEach(s => appendSktRow(s.date, s.qty, s.id, s.addedAt));
+  if (addNewRow || sorted.length === 0) appendSktRow('', null, null, null, true);
   openModal('#editModal');
-  setTimeout(() => { const firstEmpty = $('#sktRows input[type=date][value=""]'); (firstEmpty || $('#editName')).focus(); }, 130);
+  setTimeout(() => { const firstEmpty = Array.from($$('#sktRows .skt-date')).find(i => !i.value.trim()); (firstEmpty || $('#editName')).focus(); }, 130);
 }
-function appendSktRow(date, qty, note, sktId, addedAt, focus) {
+function appendSktRow(date, qty, sktId, addedAt, focus) {
   const row = document.createElement('div');
   row.className = 'skt-edit-row';
   row.dataset.sktId = sktId || '';
   row.dataset.addedAt = addedAt || '';
   row.innerHTML =
-    '<input type="date" class="skt-date" value="' + esc(date || '') + '" aria-label="SKT tarihi">' +
+    '<input type="text" class="skt-date mono" inputmode="numeric" maxlength="10" placeholder="GG.AA.YYYY" autocomplete="off" value="' + esc(maskedFromISO(date)) + '" aria-label="SKT tarihi">' +
     '<input type="number" class="skt-qty" min="0" inputmode="numeric" placeholder="Ad." value="' + (qty ?? '') + '" aria-label="Adet">' +
-    '<input type="text" class="skt-note" maxlength="60" placeholder="Not" value="' + esc(note || '') + '" aria-label="Not">' +
     '<button type="button" class="row-del" aria-label="Satırı sil"><svg class="icon sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>';
+  maskDateInput(row.querySelector('.skt-date'));
   row.querySelector('.row-del').addEventListener('click', () => {
     row.style.opacity = '0'; row.style.transform = 'translateX(24px)';
     setTimeout(() => row.remove(), 160);
@@ -1325,7 +1316,7 @@ $('#editSaveBtn').addEventListener('click', () => {
   let hasError = false;
   for (const row of rows) {
     const dateEl = row.querySelector('.skt-date');
-    const date = dateEl.value;
+    const date = dateFromMasked(dateEl.value);
     row.classList.remove('skt-row-dup');
     if (!date) { row.classList.add('skt-row-dup'); hasError = true; dateEl.style.borderColor = 'var(--rede)'; continue; }
     dateEl.style.borderColor = '';
@@ -1336,19 +1327,18 @@ $('#editSaveBtn').addEventListener('click', () => {
       id: row.dataset.sktId || uid(),
       date: date,
       qty: qtyRaw ? Number(qtyRaw) : null,
-      note: row.querySelector('.skt-note').value.trim(),
       addedAt: row.dataset.addedAt ? Number(row.dataset.addedAt) : Date.now(),
       updatedAt: Date.now()
     });
   }
-  if (hasError) { showToast('Tarihi olmayan veya aynı tarihe ait mükerrer satırlar var', 'err'); beepErr(); return; }
+  if (hasError) { showToast('Tarih biçimi GG.AA.YYYY olmalı — ör. 28.11.2029', 'err'); beepErr(); return; }
   // CRDT-benzeri birleştirme: ekran dışında kalan satırlar silinmiş sayılır (tombstone)
   const keptIds = new Set(skts.map(s => s.id));
   const now = Date.now();
   for (const s of p.skts) {
     if (s.deleted) continue;
     const ns = keptIds.has(s.id) ? skts.find(x => x.id === s.id) : null;
-    if (ns) { s.date = ns.date; s.qty = ns.qty; s.note = ns.note; s.updatedAt = now; keptIds.delete(s.id); }
+    if (ns) { s.date = ns.date; s.qty = ns.qty; s.updatedAt = now; keptIds.delete(s.id); }
     else { s.deleted = true; s.updatedAt = now; }
   }
   for (const id of Array.from(keptIds)) {
@@ -1415,7 +1405,6 @@ function sktRowHTML(p, s) {
   const st = sktStatus(s.date);
   const bits = [];
   if (s.qty !== null && s.qty !== undefined) bits.push(esc(s.qty) + ' ad');
-  if (s.note) bits.push(esc(s.note));
   return '<div class="skt-item st-' + st.key + '">' +
     '<span class="skt-dot"></span>' +
     '<div class="skt-info"><strong>' + fmtDate(s.date) + '</strong>' + (bits.length ? '<small>' + bits.join(' · ') + '</small>' : '') + '</div>' +
@@ -1427,7 +1416,7 @@ function productCardHTML(p) {
   const w = worstStatus(p);
   const key = w ? w.key : 'none';
   const skts = liveSkts(p).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-  const sktHtml = skts.length ? skts.map(s => sktRowHTML(p, s)).join('') : '<div class="no-skt">Henüz SKT eklenmedi — “+ SKT” ile ekleyin</div>';
+  const sktHtml = skts.length ? skts.map(s => sktRowHTML(p, s)).join('') : '<div class="no-skt">SKT yok</div>';
   return '<article class="card product st-' + key + '" data-product-id="' + esc(p.id) + '">' +
     '<div class="p-top"><div class="p-name">' + esc(p.name) + '</div><span class="status-badge st-' + key + '">' + badgeText[key] + '</span></div>' +
     '<button class="p-code mono" data-copy-code="' + esc(p.code) + '" title="Kopyalamak için dokunun"><svg class="icon sm" viewBox="0 0 24 24"><path d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg>' + esc(p.code) + '<svg class="icon sm" viewBox="0 0 24 24" style="opacity:.6"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>' +
@@ -1450,11 +1439,9 @@ function renderList() {
   if (total === 0) {
     emptyState.style.display = 'block';
     $('#emptyTitle').textContent = 'Henüz ürün eklenmedi';
-    $('#emptyText').textContent = 'QR kod okutarak ya da kodu yazarak ilk ürünü ekleyin. Katalog boş başlar, ekledikçe öğrenir.';
   } else if (arr.length === 0) {
     emptyState.style.display = 'block';
     $('#emptyTitle').textContent = 'Sonuç bulunamadı';
-    $('#emptyText').textContent = 'Aramayı ya da filtreyi değiştirmeyi deneyin.';
   } else {
     emptyState.style.display = 'none';
   }
@@ -1566,26 +1553,19 @@ function buildPrintArea() {
   let rows = entries.map(e => {
     const durum = e.st.key === 'expired' ? 'GEÇTİ (' + (-e.st.days) + ' gün)' : e.st.key === 'today' ? 'BUGÜN DOLUYOR' : e.st.days + ' gün kaldı';
     const cls = e.st.key === 'expired' ? ' class="expired"' : e.st.key === 'today' ? ' class="today"' : '';
-    return '<tr' + cls + '><td class="mono">' + esc(e.product.code) + '</td><td>' + esc(e.product.name) + '</td><td>' + (e.skt.qty ?? '') + '</td><td>' + esc(e.skt.note || '') + '</td><td class="mono">' + fmtDate(e.skt.date) + '</td><td>' + durum + '</td></tr>';
+    return '<tr' + cls + '><td class="mono">' + esc(e.product.code) + '</td><td>' + esc(e.product.name) + '</td><td>' + (e.skt.qty ?? '') + '</td><td class="mono">' + fmtDate(e.skt.date) + '</td><td>' + durum + '</td></tr>';
   }).join('');
-  if (!rows) rows = '<tr><td colspan="6" style="text-align:center;color:#555">Kayıtlı SKT bulunmuyor.</td></tr>';
+  if (!rows) rows = '<tr><td colspan="5" style="text-align:center;color:#555">Kayıtlı SKT bulunmuyor.</td></tr>';
   $('#printArea').innerHTML =
     '<h1>BİM — SKT KONTROL LİSTESİ</h1>' +
-    '<div class="pr-sub">Mağaza: <b>' + esc(db.storeName || 'BİM Mağaza') + '</b> · Düzenleme tarihi: ' + now.toLocaleDateString('tr-TR') + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ' · Toplam ürün: ' + liveProducts().length + ' · SKT kaydı: ' + entries.length + ' · Süresi geçen: ' + totalExp + '</div>' +
-    '<table><thead><tr><th>Barkod</th><th>Ürün Adı</th><th>Adet</th><th>Not</th><th>SKT</th><th>Durum</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="pr-sub">Mağaza: <b>' + esc(STORE_NAME) + '</b> · Düzenleme tarihi: ' + now.toLocaleDateString('tr-TR') + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ' · Toplam ürün: ' + liveProducts().length + ' · SKT kaydı: ' + entries.length + ' · Süresi geçen: ' + totalExp + '</div>' +
+    '<table><thead><tr><th>Barkod</th><th>Ürün Adı</th><th>Adet</th><th>SKT</th><th>Durum</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div class="pr-foot"><span>Kontrol eden (Ad Soyad / İmza): ________________________</span><span>Tarih: ___/___/______</span></div>';
 }
 $('#printBtn').addEventListener('click', () => { buildPrintArea(); window.print(); });
 window.addEventListener('beforeprint', buildPrintArea);
 
 /* ---------- AYARLAR ---------- */
-const storeNameInput = $('#storeNameInput');
-storeNameInput.value = db.storeName || '';
-storeNameInput.addEventListener('input', () => {
-  db.storeName = storeNameInput.value.trim() || 'BİM Mağaza';
-  $('#storeNameLabel').textContent = db.storeName;
-  saveDB();
-});
 function renderSettingsMeta() {
   $('#setTotalProducts').textContent = liveProducts().length;
   $('#setTotalSkt').textContent = allSktEntries().length;
@@ -1618,9 +1598,8 @@ $('#importFile').addEventListener('change', e => {
         db = Object.assign(defaultDB(), parsed);
         migrateDB();
         db.updatedAt = Date.now();
+        db.storeName = STORE_NAME;
         saveDB();
-        storeNameInput.value = db.storeName || '';
-        $('#storeNameLabel').textContent = db.storeName || 'BİM Mağaza';
         renderAll();
         showToast('Yedek geri yüklendi', 'ok');
       });
@@ -1635,9 +1614,8 @@ $('#wipeBtn').addEventListener('click', () => {
       const t = Date.now();
       for (const p of db.products) { p.deleted = true; p.updatedAt = t; for (const s of p.skts) { s.deleted = true; s.updatedAt = t; } }
       db.updatedAt = t;
+      db.storeName = STORE_NAME;
       saveDB();
-      storeNameInput.value = db.storeName;
-      $('#storeNameLabel').textContent = db.storeName;
       renderAll();
       showToast('Tüm veriler silindi', 'warn');
     });
@@ -1707,9 +1685,9 @@ $('#fbDownloadBtn').addEventListener('click', async () => {
     const live = remote.products.filter(p => p && !p.deleted).length;
     askConfirm('Buluttan Bu Cihaza İndir', 'Bu cihazdaki liste silinip bulutta ' + live + ' ürünle değiştirilecek. Emin misiniz?', 'İndir', () => {
       db = remote;
+      db.storeName = STORE_NAME;
       migrateDB();
       saveLocalOnly();
-      storeNameInput.value = db.storeName || '';
       renderAll();
       fbState.lastSync = Date.now(); fbState.lastError = ''; saveFbState(); updateSyncUI('ok');
       showToast('Buluttaki liste yüklendi', 'ok');
@@ -1743,7 +1721,7 @@ function renderAll() {
   renderList();
   renderDashboard();
   renderSettingsMeta();
-  $('#storeNameLabel').textContent = db.storeName || 'BİM Mağaza';
+  $('#storeNameLabel').textContent = STORE_NAME;
 }
 
 /* ---------- BAŞLAT ---------- */
@@ -1758,5 +1736,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61a92f52ec1e34a',t:'MTc5NTg4MTUwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61a92f52ec1e34a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
