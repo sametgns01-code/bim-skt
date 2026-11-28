@@ -1077,10 +1077,10 @@ async function startCamera() {
 }
 function stopCamera(silent) {
   scanning = false;
-  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-  video.srcObject = null;
-  camWrap.classList.remove('live');
+  try { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } catch (e) {}
+  try { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } } catch (e) {}
+  try { video.srcObject = null; } catch (e) {}
+  try { camWrap.classList.remove('live'); } catch (e) {}
   if (!silent) updateScanButton(); else updateScanButton();
 }
 function updateScanButton() {
@@ -1120,15 +1120,29 @@ function onScanSuccess(rawText) {
   const now = Date.now();
   if (now < scanCooldownUntil) return;
   scanCooldownUntil = now + 1800;
-  const code = parseQRText(rawText);
+  let code;
+  try {
+    code = parseQRText(rawText);
+  } catch (e) {
+    showToast('Kod okunamadı: ' + (e && e.message ? e.message : e), 'err');
+    beepErr();
+    return;
+  }
   if (!code) { showToast('Kod çözülemedi', 'err'); beepErr(); return; }
   beepOk(); vibrate([60, 40, 60]);
-  stopCamera(); // pil: her okutmada kamerayı kapat
   autoReopenCamera = true; // ekledikten / kapatınca kamera otomatik geri açılacak
-  const last = $('#lastScan');
-  last.textContent = 'Okutulan kod: ' + code;
-  last.classList.add('show');
-  handleCode(code);
+  try {
+    const last = $('#lastScan');
+    last.textContent = 'Okutulan kod: ' + code;
+    last.classList.add('show');
+    // ÖNCE popup'ı aç, SONRA kamerayı kapat: popup garanti görünsün
+    handleCode(code);
+  } catch (e) {
+    showToast('Hata: ' + (e && e.message ? e.message : e), 'err');
+    beepErr();
+  } finally {
+    stopCamera(); // pil: her okutmada kamerayı kapat
+  }
 }
 scanToggleBtn.addEventListener('click', () => camStream ? stopCamera() : startCamera());
 flipCamBtn.addEventListener('click', () => { facingMode = facingMode === 'environment' ? 'user' : 'environment'; startCamera(); });
@@ -1747,5 +1761,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61aa7383964d505',t:'MTc5NTg4MjMzNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61aa7383964d505',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61ab6921dc628da',t:'MTc5NTg4Mjk2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61ab6921dc628da',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
