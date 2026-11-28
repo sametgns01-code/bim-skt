@@ -223,6 +223,20 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .field input,.field select{width:100%;height:48px;border:2px solid var(--line);border-radius:11px;padding:0 12px;font-size:15px;background:#fbfcfe}
 .field input:focus,.field select:focus{border-color:var(--red);outline:none;background:#fff}
 .field .sub{font-size:11px;color:var(--muted);margin-top:5px}
+.sync-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#b9c1cd}
+.sync-dot.ok{background:var(--green)}
+.sync-dot.syncing{background:#e0a80c;animation:pulse 1s infinite}
+.sync-dot.error{background:var(--rede)}
+.sync-toggle{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;margin:2px 0 12px;cursor:pointer}
+.sync-toggle input{width:20px;height:20px;accent-color:var(--red)}
+.sync-actions{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.sync-help{margin-top:12px;font-size:12px;color:#3a4350;border-top:1px dashed var(--line);padding-top:10px}
+.sync-help summary{cursor:pointer;font-weight:800;color:var(--red);list-style:none}
+.sync-help summary::before{content:"+ ";}
+.sync-help[open] summary::before{content:"– ";}
+.sync-help ol{margin:8px 0 2px;padding-left:18px;line-height:1.7}
+.sync-help code{background:#f0f2f6;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11px;word-break:break-all}
+
 .settings-row{display:flex;gap:10px;flex-wrap:wrap}
 .danger-zone{border:1.5px solid #f3b0b0;background:#fff7f7}
 .danger-zone h3{color:var(--rede)}
@@ -482,6 +496,35 @@ input,select,textarea{font-family:inherit;font-size:16px}
     </div>
 
     <div class="card settings-block">
+      <h3>Bulut Senkronu <span style="text-transform:none;color:var(--red);font-weight:800">(tavsiye edilir)</span></h3>
+      <p class="about" style="margin-bottom:10px">Firebase Realtime Database adresini yapıştırın: <b>liste tüm telefonlarda aynı görünür</b>. İnternet varken otomatik eşitlenir; mağazada bağlantı yoksa yerel çalışır, bağlandığında senkron olur.</p>
+      <div class="field" style="margin-bottom:8px">
+        <label for="fbUrl">Firebase Realtime Database Adresi</label>
+        <input id="fbUrl" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://bim-skt-xxxx-default-rtdb.europe-west1.firebasedatabase.app">
+      </div>
+      <label class="sync-toggle"><input type="checkbox" id="fbEnabled"><span>Senkronu etkinleştir</span></label>
+      <div class="sync-actions">
+        <button class="btn btn-ghost small" id="fbSyncNowBtn"><svg class="icon sm" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg>Şimdi Eşitle</button>
+        <button class="btn btn-ghost small" id="fbUploadBtn"><svg class="icon sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Yerel → Bulut (yükle)</button>
+        <button class="btn btn-ghost small" id="fbDownloadBtn"><svg class="icon sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Bulut → Bu cihaz</button>
+      </div>
+      <div class="kv"><span>Durum</span><span style="display:flex;align-items:center;gap:6px"><span class="sync-dot off" id="syncDot"></span><span id="syncStatus">Kapalı</span></span></div>
+      <div class="kv"><span>Son eşitleme</span><span id="syncLast">—</span></div>
+      <details class="sync-help">
+        <summary>Nasıl kurulur? (5 dk, ücretsiz, kart gerekmez)</summary>
+        <ol>
+          <li><b>console.firebase.google.com</b> adresine gidin, Google hesabınızla giriş yapın.</li>
+          <li><b>“Proje oluştur”</b> → ad: <code>bim-skt</code> → Analytics’i <b>kapatın</b> → “Proje oluştur”.</li>
+          <li>Sol menüde <b>Build → Realtime Database</b> → <b>“Veritabanı oluştur”</b> → konum: <code>europe-west1</code> (ya da en yakın) → <b>“Kilitli modda başla”</b> → “Etkinleştir”.</li>
+          <li><b>“Kurallar”</b> sekmesine geçin; her şeyi silip aynen şunu yazın → <b>“Yayınla”</b>:<br><code>{ "rules": { ".read": true, ".write": true } }</code></li>
+          <li><b>“Veri”</b> sekmesine dönün; en üstteki adresi kopyalayın (bakarsanız <code>…firebasedatabase.app</code> ile biter) ve yukarıdaki kutuya yapıştırın → <b>“Senkronu etkinleştir”</b>.</li>
+          <li>Diğer telefonlarda uygulamayı açın → Ayarlar → aynı adresi girip etkinleştirin. Liste otomatik eşitlenir.</li>
+        </ol>
+        <p style="margin-top:6px"><b>Not:</b> Kuralları açık yaptık; mağaza dışına adresi paylaşmayın. Veriler kişisel değildir, yalnızca ürün/SKT kayıtlarından ibarettir.</p>
+      </details>
+    </div>
+
+    <div class="card settings-block">
       <h3>Yedekleme</h3>
       <p class="about" style="margin-bottom:10px">Veriler yalnızca bu cihazda saklanır. Telefon değişince ya da tarayıcı verisi silinince liste kaybolmasın diye düzenli yedek alın.</p>
       <div class="settings-row">
@@ -654,6 +697,8 @@ window.jsQR = (function(){ var module={exports:{}}; var exports=module.exports;
 
 /* ---------- VERİ KATMANI ---------- */
 const LS_KEY = 'bimSkt.v1';
+const FB_KEY = 'bimSkt.fb.v1';      // Firebase ayarları (bu cihaza özgü)
+const SYNC_PATH = '/bim-skt.json';  // RTDB içindeki yol
 const defaultDB = () => ({ version: 1, storeName: 'BİM Mağaza', updatedAt: Date.now(), products: [] });
 let db = defaultDB();
 try {
@@ -665,14 +710,101 @@ try {
     }
   }
 } catch (e) { console.warn('DB okunamadı, sıfırdan başlanıyor', e); }
+function migrateDB() {
+  if (!Array.isArray(db.products)) db.products = [];
+  for (const p of db.products) {
+    if (!p.id) p.id = uid();
+    if (!p.createdAt) p.createdAt = Date.now();
+    if (!p.updatedAt) p.updatedAt = p.createdAt;
+    if (!Array.isArray(p.skts)) p.skts = [];
+    for (const s of p.skts) {
+      if (!s.id) s.id = uid();
+      if (!s.addedAt) s.addedAt = Date.now();
+      if (!s.updatedAt) s.updatedAt = s.addedAt;
+    }
+  }
+}
+migrateDB();
+const liveProducts = () => db.products.filter(p => !p.deleted);
+const liveSkts = p => (p.skts || []).filter(s => !s.deleted);
 
-function saveDB() {
-  db.updatedAt = Date.now();
+function saveLocalOnly() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(db)); }
   catch (e) { showToast('Kayıt hatası: depolama dolu olabilir', 'err'); }
 }
+function saveDB() {
+  db.updatedAt = Date.now();
+  saveLocalOnly();
+  schedulePush();
+}
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
   : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+
+/* ---------- BULUT SENKRONU (Firebase Realtime Database) ---------- */
+let fbState = { url: '', enabled: false, lastSync: 0, lastError: '' };
+try { const raw = localStorage.getItem(FB_KEY); if (raw) fbState = Object.assign(fbState, JSON.parse(raw)); } catch (e) {}
+function saveFbState() { try { localStorage.setItem(FB_KEY, JSON.stringify(fbState)); } catch (e) {} }
+const fbConfigured = () => fbState.enabled && /^https:\/\/.+(firebasedatabase\.app|firebaseio\.com)/.test(fbState.url);
+let syncTimer = null, pushTimer = null, syncBusy = false;
+function schedulePush() { if (!fbConfigured()) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(true), 1200); }
+function mergeDB(l, r) {
+  if (!l && !r) return defaultDB();
+  if (!r) { l.products = l.products || []; return l; }
+  if (!l) { r.products = r.products || []; return r; }
+  const lT = l.updatedAt || 0, rT = r.updatedAt || 0;
+  const out = { version: 1 };
+  out.storeName = rT >= lT ? (r.storeName || 'BİM Mağaza') : (l.storeName || 'BİM Mağaza');
+  const map = new Map();
+  for (const p of (l.products || [])) if (p && p.id) map.set(p.id, p);
+  for (const rp of (r.products || [])) {
+    if (!rp || !rp.id) continue;
+    const lp = map.get(rp.id);
+    if (!lp) { map.set(rp.id, rp); continue; }
+    const newer = (rp.updatedAt || 0) >= (lp.updatedAt || 0) ? rp : lp;
+    const merged = Object.assign({}, newer);
+    merged.createdAt = Math.min(lp.createdAt || Date.now(), rp.createdAt || Date.now());
+    const emap = new Map();
+    for (const s of (lp.skts || [])) if (s && s.id) emap.set(s.id, s);
+    for (const s of (rp.skts || [])) {
+      if (!s || !s.id) continue;
+      const ls = emap.get(s.id);
+      emap.set(s.id, ls ? (((s.updatedAt || 0) >= (ls.updatedAt || 0)) ? s : ls) : s);
+    }
+    merged.skts = Array.from(emap.values());
+    map.set(rp.id, merged);
+  }
+  out.products = Array.from(map.values());
+  out.updatedAt = Math.max(lT, rT) || Date.now();
+  return out;
+}
+const docsEqual = (a, b) => { try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; } };
+async function syncNow(auto) {
+  if (!fbConfigured() || syncBusy) return;
+  syncBusy = true;
+  updateSyncUI('syncing');
+  try {
+    const res = await fetch(fbState.url + SYNC_PATH, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Okuma hatası (HTTP ' + res.status + ')');
+    const remote = await res.json();
+    const merged = mergeDB(db, remote);
+    // Yerel değişiklik varsa buluta gönder
+    if (!remote || !docsEqual(merged, remote)) {
+      const put = await fetch(fbState.url + SYNC_PATH, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(merged)
+      });
+      if (!put.ok) throw new Error('Yazma hatası (HTTP ' + put.status + ')');
+    }
+    const localChanged = !docsEqual(merged, db);
+    if (localChanged) { db = merged; saveLocalOnly(); renderAll(); }
+    fbState.lastSync = Date.now(); fbState.lastError = ''; saveFbState();
+    updateSyncUI('ok');
+    if (!auto && localChanged) showToast('Bulutla eşitlendi', 'ok');
+  } catch (e) {
+    fbState.lastError = String((e && e.message) || e); saveFbState();
+    updateSyncUI('error');
+    if (!auto) showToast('Senkron hatası: ' + fbState.lastError, 'err');
+  } finally { syncBusy = false; }
+}
 
 /* ---------- YARDIMCILAR ---------- */
 const $ = (sel, ctx) => (ctx || document).querySelector(sel);
@@ -703,7 +835,7 @@ function sktStatus(iso) {
 }
 function worstStatus(p) {
   let worst = null;
-  for (const s of p.skts) {
+  for (const s of liveSkts(p)) {
     const st = sktStatus(s.date);
     if (st.days === null) continue;
     if (!worst || st.days < worst.days) worst = st;
@@ -719,7 +851,7 @@ function findProductByCode(code) {
   if (/^0\d{13}$/.test(c)) variants.add(c.slice(1));        // GTIN-14 → EAN-13
   if (/^\d{13}$/.test(c)) variants.add('0' + c);            // EAN-13 → GTIN-14
   if (/^\d{12}$/.test(c)) { variants.add('0' + c); }        // UPC-A → EAN-13
-  for (const p of db.products) if (variants.has(p.code)) return p;
+  for (const p of liveProducts()) if (variants.has(p.code)) return p;
   return null;
 }
 
@@ -1076,7 +1208,7 @@ function readSktRows(container) {
     if (!date) { row.classList.add('skt-row-dup'); dateEl.style.borderColor = 'var(--rede)'; hasError = true; continue; }
     if (seen.has(date)) { row.classList.add('skt-row-dup'); hasError = true; continue; }
     seen.add(date);
-    skts.push({ id: uid(), date: date, qty: qtyRaw ? Number(qtyRaw) : null, note: note, addedAt: Date.now() });
+    skts.push({ id: uid(), date: date, qty: qtyRaw ? Number(qtyRaw) : null, note: note, addedAt: Date.now(), updatedAt: Date.now() });
   }
   return { skts, hasError, emptyRows };
 }
@@ -1104,7 +1236,7 @@ function submitAddProduct() {
   // Aynı kod o anda eklenmiş olabilir → uyar
   const already = findProductByCode(code);
   if (already) { closeModal($('#addModal')); openDupModal(already); return; }
-  const product = { id: uid(), code: code, name: name, createdAt: Date.now(), skts: skts };
+  const product = { id: uid(), code: code, name: name, createdAt: Date.now(), updatedAt: Date.now(), skts: skts };
   db.products.push(product);
   saveDB();
   closeModal($('#addModal'));
@@ -1120,7 +1252,7 @@ function openDupModal(product) {
   dupProductId = product.id;
   $('#dupName').textContent = product.name;
   $('#dupCode').textContent = product.code;
-  const skts = product.skts.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const skts = liveSkts(product).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   $('#dupSkts').innerHTML = skts.slice(0, 6).map(s => {
     const st = sktStatus(s.date);
     return '<span class="dup-skt">' + fmtDate(s.date) + ' · ' + esc(st.label) + '</span>';
@@ -1137,13 +1269,13 @@ $('#dupEditBtn').addEventListener('click', () => { const p = db.products.find(x 
    ════════════════════════════════════════ */
 let editingProductId = null;
 function openEditModal(productId, addNewRow) {
-  const p = db.products.find(x => x.id === productId);
+  const p = liveProducts().find(x => x.id === productId);
   if (!p) return;
   editingProductId = productId;
   $('#editName').value = p.name;
   $('#editCode').textContent = p.code;
   $('#sktRows').innerHTML = '';
-  const sorted = p.skts.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const sorted = liveSkts(p).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   sorted.forEach(s => appendSktRow(s.date, s.qty, s.note, s.id, s.addedAt));
   if (addNewRow || sorted.length === 0) appendSktRow('', null, '', null, null, true);
   openModal('#editModal');
@@ -1169,7 +1301,7 @@ function appendSktRow(date, qty, note, sktId, addedAt, focus) {
 $('#editAddSktBtn').addEventListener('click', () => appendSktRow('', null, '', null, null, true));
 
 $('#editSaveBtn').addEventListener('click', () => {
-  const p = db.products.find(x => x.id === editingProductId);
+  const p = liveProducts().find(x => x.id === editingProductId);
   if (!p) { closeModal($('#editModal')); return; }
   const name = $('#editName').value.trim();
   if (!name) { showToast('Ürün ismi boş olamaz', 'err'); $('#editName').focus(); return; }
@@ -1191,12 +1323,26 @@ $('#editSaveBtn').addEventListener('click', () => {
       date: date,
       qty: qtyRaw ? Number(qtyRaw) : null,
       note: row.querySelector('.skt-note').value.trim(),
-      addedAt: row.dataset.addedAt ? Number(row.dataset.addedAt) : Date.now()
+      addedAt: row.dataset.addedAt ? Number(row.dataset.addedAt) : Date.now(),
+      updatedAt: Date.now()
     });
   }
   if (hasError) { showToast('Tarihi olmayan veya aynı tarihe ait mükerrer satırlar var', 'err'); beepErr(); return; }
+  // CRDT-benzeri birleştirme: ekran dışında kalan satırlar silinmiş sayılır (tombstone)
+  const keptIds = new Set(skts.map(s => s.id));
+  const now = Date.now();
+  for (const s of p.skts) {
+    if (s.deleted) continue;
+    const ns = keptIds.has(s.id) ? skts.find(x => x.id === s.id) : null;
+    if (ns) { s.date = ns.date; s.qty = ns.qty; s.note = ns.note; s.updatedAt = now; keptIds.delete(s.id); }
+    else { s.deleted = true; s.updatedAt = now; }
+  }
+  for (const id of Array.from(keptIds)) {
+    const ns = skts.find(x => x.id === id);
+    if (ns) p.skts.push(ns);
+  }
   p.name = name;
-  p.skts = skts;
+  p.updatedAt = now;
   saveDB();
   closeModal($('#editModal'));
   renderAll();
@@ -1217,18 +1363,19 @@ const resultLine = $('#resultLine');
 
 function productMatchesFilter(p, f) {
   const st = worstStatus(p);
+  const skts = liveSkts(p);
   switch (f) {
     case 'all': return true;
-    case 'noskt': return p.skts.length === 0;
-    case 'expired': return p.skts.some(s => { const d = daysUntil(s.date); return d !== null && d < 0; });
-    case 'today': return p.skts.some(s => daysUntil(s.date) === 0);
-    case 'd7': return p.skts.some(s => { const d = daysUntil(s.date); return d !== null && d >= 0 && d <= 7; });
-    case 'd30': return p.skts.some(s => { const d = daysUntil(s.date); return d !== null && d >= 0 && d <= 30; });
+    case 'noskt': return skts.length === 0;
+    case 'expired': return skts.some(s => { const d = daysUntil(s.date); return d !== null && d < 0; });
+    case 'today': return skts.some(s => daysUntil(s.date) === 0);
+    case 'd7': return skts.some(s => { const d = daysUntil(s.date); return d !== null && d >= 0 && d <= 7; });
+    case 'd30': return skts.some(s => { const d = daysUntil(s.date); return d !== null && d >= 0 && d <= 30; });
     default: return true;
   }
 }
 function filteredProducts() {
-  let arr = db.products.filter(p => productMatchesFilter(p, curFilter));
+  let arr = liveProducts().filter(p => productMatchesFilter(p, curFilter));
   if (curQuery) {
     const q = curQuery.toLocaleLowerCase('tr');
     arr = arr.filter(p => p.name.toLocaleLowerCase('tr').includes(q) || p.code.toLowerCase().includes(q));
@@ -1265,7 +1412,7 @@ function sktRowHTML(p, s) {
 function productCardHTML(p) {
   const w = worstStatus(p);
   const key = w ? w.key : 'none';
-  const skts = p.skts.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const skts = liveSkts(p).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   const sktHtml = skts.length ? skts.map(s => sktRowHTML(p, s)).join('') : '<div class="no-skt">Henüz SKT eklenmedi — “+ SKT” ile ekleyin</div>';
   return '<article class="card product st-' + key + '" data-product-id="' + esc(p.id) + '">' +
     '<div class="p-top"><div class="p-name">' + esc(p.name) + '</div><span class="status-badge st-' + key + '">' + badgeText[key] + '</span></div>' +
@@ -1282,7 +1429,7 @@ function productCardHTML(p) {
 function renderList() {
   const arr = filteredProducts();
   productListEl.innerHTML = arr.map(productCardHTML).join('');
-  const total = db.products.length;
+  const total = liveProducts().length;
   resultLine.textContent = curQuery || curFilter !== 'all'
     ? arr.length + ' / ' + total + ' ürün listeleniyor'
     : total + ' ürün';
@@ -1305,10 +1452,11 @@ productListEl.addEventListener('click', e => {
   const delSktBtn = e.target.closest('[data-del-skt]');
   if (delSktBtn) {
     const pid = delSktBtn.dataset.product, sid = delSktBtn.dataset.delSkt;
-    const p = db.products.find(x => x.id === pid); if (!p) return;
-    const s = p.skts.find(x => x.id === sid);
+    const p = liveProducts().find(x => x.id === pid); if (!p) return;
+    const s = liveSkts(p).find(x => x.id === sid);
     askConfirm('SKT Kaydını Sil', (p.name + ' — ' + fmtDate(s && s.date) + ' tarihli SKT kaydı silinecek.'), 'Sil', () => {
-      p.skts = p.skts.filter(x => x.id !== sid);
+      if (s) { s.deleted = true; s.updatedAt = Date.now(); }
+      p.updatedAt = Date.now();
       saveDB(); renderAll(); showToast('SKT kaydı silindi', 'ok');
     });
     return;
@@ -1326,12 +1474,13 @@ productListEl.addEventListener('click', e => {
   const actBtn = e.target.closest('[data-act]');
   if (!actBtn) return;
   const act = actBtn.dataset.act;
-  const p = db.products.find(x => x.id === pid); if (!p) return;
+  const p = liveProducts().find(x => x.id === pid); if (!p) return;
   if (act === 'edit') openEditModal(pid);
   else if (act === 'addskt') openEditModal(pid, true);
   else if (act === 'delete') {
-    askConfirm('Ürünü Sil', '“' + p.name + '” ve ' + p.skts.length + ' SKT kaydı kalıcı olarak silinecek.', 'Ürünü Sil', () => {
-      db.products = db.products.filter(x => x.id !== pid);
+    askConfirm('Ürünü Sil', '“' + p.name + '” ve ' + liveSkts(p).length + ' SKT kaydı kalıcı olarak silinecek.', 'Ürünü Sil', () => {
+      p.deleted = true; p.updatedAt = Date.now();
+      for (const s of p.skts) { if (!s.deleted) { s.deleted = true; s.updatedAt = Date.now(); } }
       saveDB(); renderAll(); showToast('Ürün silindi', 'ok');
     });
   }
@@ -1352,12 +1501,12 @@ function updateCounts() {
   $('#qsExpired').textContent = expired;
   $('#qsD7').textContent = d7;
   $('#qsD30').textContent = d30;
-  $('#cntAll').textContent = db.products.length;
-  $('#cntExpired').textContent = db.products.filter(p => productMatchesFilter(p, 'expired')).length;
-  $('#cntToday').textContent = db.products.filter(p => productMatchesFilter(p, 'today')).length;
-  $('#cntD7').textContent = db.products.filter(p => productMatchesFilter(p, 'd7')).length;
-  $('#cntD30').textContent = db.products.filter(p => productMatchesFilter(p, 'd30')).length;
-  $('#cntNoSkt').textContent = db.products.filter(p => p.skts.length === 0).length;
+  $('#cntAll').textContent = liveProducts().length;
+  $('#cntExpired').textContent = liveProducts().filter(p => productMatchesFilter(p, 'expired')).length;
+  $('#cntToday').textContent = liveProducts().filter(p => productMatchesFilter(p, 'today')).length;
+  $('#cntD7').textContent = liveProducts().filter(p => productMatchesFilter(p, 'd7')).length;
+  $('#cntD30').textContent = liveProducts().filter(p => productMatchesFilter(p, 'd30')).length;
+  $('#cntNoSkt').textContent = liveProducts().filter(p => liveSkts(p).length === 0).length;
   // Header / tab badge / uyarı şeridi
   const crit = expired + today;
   const badge = $('#listTabBadge');
@@ -1378,7 +1527,7 @@ function renderDashboard() {
   const today = entries.filter(e => e.st.key === 'today').length;
   const d7 = entries.filter(e => e.st.days !== null && e.st.days >= 0 && e.st.days <= 7).length;
   const d30 = entries.filter(e => e.st.days !== null && e.st.days >= 0 && e.st.days <= 30).length;
-  $('#stTotal').textContent = db.products.length;
+  $('#stTotal').textContent = liveProducts().length;
   $('#stSktCount').textContent = entries.length;
   $('#stExpired').textContent = expired;
   $('#stToday').textContent = today;
@@ -1408,7 +1557,7 @@ function buildPrintArea() {
   if (!rows) rows = '<tr><td colspan="6" style="text-align:center;color:#555">Kayıtlı SKT bulunmuyor.</td></tr>';
   $('#printArea').innerHTML =
     '<h1>BİM — SKT KONTROL LİSTESİ</h1>' +
-    '<div class="pr-sub">Mağaza: <b>' + esc(db.storeName || 'BİM Mağaza') + '</b> · Düzenleme tarihi: ' + now.toLocaleDateString('tr-TR') + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ' · Toplam ürün: ' + db.products.length + ' · SKT kaydı: ' + entries.length + ' · Süresi geçen: ' + totalExp + '</div>' +
+    '<div class="pr-sub">Mağaza: <b>' + esc(db.storeName || 'BİM Mağaza') + '</b> · Düzenleme tarihi: ' + now.toLocaleDateString('tr-TR') + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ' · Toplam ürün: ' + liveProducts().length + ' · SKT kaydı: ' + entries.length + ' · Süresi geçen: ' + totalExp + '</div>' +
     '<table><thead><tr><th>Barkod</th><th>Ürün Adı</th><th>Adet</th><th>Not</th><th>SKT</th><th>Durum</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div class="pr-foot"><span>Kontrol eden (Ad Soyad / İmza): ________________________</span><span>Tarih: ___/___/______</span></div>';
 }
@@ -1424,12 +1573,17 @@ storeNameInput.addEventListener('input', () => {
   saveDB();
 });
 function renderSettingsMeta() {
-  $('#setTotalProducts').textContent = db.products.length;
+  $('#setTotalProducts').textContent = liveProducts().length;
   $('#setTotalSkt').textContent = allSktEntries().length;
   $('#setLastUpdate').textContent = db.updatedAt ? new Date(db.updatedAt).toLocaleString('tr-TR') : '—';
 }
 $('#exportBtn').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  // Yalnızca canlı kayıtları dışa aktar (silinmiş mezar taşları dahil değil)
+  const clean = {
+    version: 1, storeName: db.storeName, updatedAt: Date.now(),
+    products: liveProducts().map(p => Object.assign({}, p, { skts: liveSkts(p).map(s => Object.assign({}, s)) }))
+  };
+  const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   const d = new Date();
   a.href = URL.createObjectURL(blob);
@@ -1446,8 +1600,10 @@ $('#importFile').addEventListener('change', e => {
     try {
       const parsed = JSON.parse(String(reader.result));
       if (!parsed || !Array.isArray(parsed.products)) throw new Error('geçersiz');
-      askConfirm('Yedeği Geri Yükle', 'Mevcut tüm liste silinip yedekteki ' + parsed.products.length + ' ürün yüklenecek. Devam edilsin mi?', 'Geri Yükle', () => {
+      askConfirm('Yedeği Geri Yükle', 'Mevcut liste yedekteki ' + parsed.products.length + ' ürünle yenilenip buluta da eşitlenecek. Devam edilsin mi?', 'Geri Yükle', () => {
         db = Object.assign(defaultDB(), parsed);
+        migrateDB();
+        db.updatedAt = Date.now();
         saveDB();
         storeNameInput.value = db.storeName || '';
         $('#storeNameLabel').textContent = db.storeName || 'BİM Mağaza';
@@ -1462,7 +1618,9 @@ $('#importFile').addEventListener('change', e => {
 $('#wipeBtn').addEventListener('click', () => {
   askConfirm('TÜM VERİLERİ SİL', 'Bütün ürünler ve SKT kayıtları kalıcı olarak silinecek. Bu işlem geri alınamaz!', 'Hepsini Sil', () => {
     askConfirm('Son Onay', 'Gerçekten emin misiniz? Silinen veriler kurtarılamaz.', 'Evet, Sil', () => {
-      db = defaultDB();
+      const t = Date.now();
+      for (const p of db.products) { p.deleted = true; p.updatedAt = t; for (const s of p.skts) { s.deleted = true; s.updatedAt = t; } }
+      db.updatedAt = t;
       saveDB();
       storeNameInput.value = db.storeName;
       $('#storeNameLabel').textContent = db.storeName;
@@ -1471,6 +1629,81 @@ $('#wipeBtn').addEventListener('click', () => {
     });
   });
 });
+
+/* ---------- BULUT SENKRONU AYARLARI ---------- */
+const fbUrlInput = $('#fbUrl');
+const fbEnabledInput = $('#fbEnabled');
+fbUrlInput.value = fbState.url || '';
+fbEnabledInput.checked = !!fbState.enabled;
+let fbUrlTimer = null;
+function fbNormalize(u) {
+  let s = String(u || '').trim().replace(/\/+$/, '');
+  // …/bim-skt.json gibi bir yol yapıştırıldıysa köke indir
+  s = s.replace(/\/bim-skt\.json$/i, '');
+  return s;
+}
+function updateSyncUI(state) {
+  const dot = $('#syncDot'), txt = $('#syncStatus'), last = $('#syncLast');
+  if (!dot) return;
+  const st = state || (fbConfigured() ? 'ok' : 'off');
+  dot.className = 'sync-dot ' + st;
+  if (st === 'off') txt.textContent = 'Kapalı';
+  else if (st === 'syncing') txt.textContent = 'Eşitleniyor…';
+  else if (st === 'error') txt.textContent = 'Hata: ' + (fbState.lastError || 'bağlanılamadı');
+  else txt.textContent = 'Bağlı';
+  if (last) last.textContent = fbState.lastSync ? new Date(fbState.lastSync).toLocaleString('tr-TR') : '—';
+}
+fbUrlInput.addEventListener('input', () => {
+  clearTimeout(fbUrlTimer);
+  fbUrlTimer = setTimeout(() => {
+    fbState.url = fbNormalize(fbUrlInput.value);
+    saveFbState();
+    if (fbConfigured()) { updateSyncUI('ok'); syncNow(true); } else { updateSyncUI('off'); }
+  }, 700);
+});
+fbEnabledInput.addEventListener('change', () => {
+  fbState.url = fbNormalize(fbUrlInput.value);
+  fbState.enabled = fbEnabledInput.checked;
+  saveFbState();
+  if (fbState.enabled && !fbState.url) { showToast('Önce Firebase adresini yapıştırın', 'warn'); fbEnabledInput.checked = false; fbState.enabled = false; saveFbState(); return; }
+  if (fbConfigured()) syncNow(false); else updateSyncUI('off');
+});
+$('#fbSyncNowBtn').addEventListener('click', () => {
+  if (!fbConfigured()) { showToast('Önce adres girip senkronu etkinleştirin', 'warn'); return; }
+  syncNow(false).then(() => { if (!fbState.lastError) showToast('Eşitleme tamam', 'ok'); });
+});
+$('#fbUploadBtn').addEventListener('click', () => {
+  if (!fbConfigured()) { showToast('Önce adres girip senkronu etkinleştirin', 'warn'); return; }
+  askConfirm('Yerel Listeyi Buluta Yükle', 'Buluttaki liste tamamen BU CİHAZDAKİNE dönüştürülecek. Diğer cihazlar üzerine yazılır. Emin misiniz?', 'Yükle', async () => {
+    try {
+      const res = await fetch(fbState.url + SYNC_PATH, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(db) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      fbState.lastSync = Date.now(); fbState.lastError = ''; saveFbState(); updateSyncUI('ok');
+      showToast('Liste buluta yüklendi', 'ok');
+    } catch (e) { fbState.lastError = String((e && e.message) || e); saveFbState(); updateSyncUI('error'); showToast('Yükleme hatası: ' + fbState.lastError, 'err'); }
+  });
+});
+$('#fbDownloadBtn').addEventListener('click', async () => {
+  if (!fbConfigured()) { showToast('Önce adres girip senkronu etkinleştirin', 'warn'); return; }
+  try {
+    const res = await fetch(fbState.url + SYNC_PATH, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const remote = await res.json();
+    if (!remote || !Array.isArray(remote.products)) { showToast('Bulutta henüz veri yok', 'warn'); return; }
+    const live = remote.products.filter(p => p && !p.deleted).length;
+    askConfirm('Buluttan Bu Cihaza İndir', 'Bu cihazdaki liste silinip bulutta ' + live + ' ürünle değiştirilecek. Emin misiniz?', 'İndir', () => {
+      db = remote;
+      migrateDB();
+      saveLocalOnly();
+      storeNameInput.value = db.storeName || '';
+      renderAll();
+      fbState.lastSync = Date.now(); fbState.lastError = ''; saveFbState(); updateSyncUI('ok');
+      showToast('Buluttaki liste yüklendi', 'ok');
+    });
+  } catch (e) { showToast('İndirme hatası: ' + ((e && e.message) || e), 'err'); }
+});
+setInterval(() => { if (fbConfigured()) syncNow(true); }, 45000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && fbConfigured()) syncNow(true); });
 
 /* ---------- GENEL RENDER ---------- */
 function renderAll() {
@@ -1487,9 +1720,10 @@ function renderAll() {
   $('#hdrDay').textContent = days[now.getDay()];
   $('#hdrDate').textContent = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
   renderAll();
+  updateSyncUI(fbConfigured() ? 'syncing' : 'off');
+  setTimeout(() => { if (fbConfigured()) syncNow(true); }, 1500);
   focusCodeInput();
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61875704aa2b5df',t:'MTc5NTg1OTMyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61875704aa2b5df',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6189c1fce40e34c',t:'MTc5NTg2MDkxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6189c1fce40e34c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
