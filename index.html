@@ -7,6 +7,11 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="BİM SKT">
 <meta name="description" content="BİM mağazaları için etiket QR kodu ile son kullanma tarihi (SKT) takip uygulaması. Çevrimdışı çalışır, veriler yalnızca cihazınızda saklanır.">
 <title>BİM SKT Kontrol — Son Kullanma Tarihi Takibi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Crect width='64' height='44' rx='10' fill='%23e30613'/%3E%3Ctext x='32' y='31' text-anchor='middle' font-size='23' font-weight='900' font-style='italic' fill='%23fff' font-family='Arial Black,Arial'%3EB%C4%B0M%3C/text%3E%3C/svg%3E">
@@ -520,7 +525,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
     </div>
 
     <div class="card settings-block" style="text-align:center;color:var(--muted);font-size:12px;padding:10px 12px">
-      BİM SKT Kontrol · <b>Sürüm v14</b> · 28.11.2026
+      BİM SKT Kontrol · <b>Sürüm v16</b> · 28.11.2026
     </div>
 
     <div class="card settings-block danger-zone">
@@ -1264,7 +1269,7 @@ function openAddModal(code) {
   $('#addSktRows').innerHTML = '';
   appendAddSktRow(false); // her zaman bir boş satırla başla
   openModal('#addModal');
-  setTimeout(() => { try { if ((navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window) return; $('#addName').focus({ preventScroll: true }); } catch (e) {} }, 120);
+  setTimeout(() => { const n = $('#addName'); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { try { n.focus(); } catch (e2) {} } } }, 120);
 }
 $('#addSktAddRowBtn').addEventListener('click', () => appendAddSktRow(true));
 $('#addSubmitBtn').addEventListener('click', submitAddProduct);
@@ -1777,5 +1782,5 @@ function renderAll() {
   focusCodeInput();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61b18fc5961da12',t:'MTc5NTg4Njk5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61b18fc5961da12',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
